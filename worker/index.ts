@@ -35,7 +35,7 @@ export default {
     }
 
     if (url.pathname === "/api/status") {
-      return withPrivateHeaders(await statusResponse());
+      return withPrivateHeaders(await statusResponse(env.ASSETS));
     }
 
     // Map admin.quique.info/<path> → _site/admin/<path>.

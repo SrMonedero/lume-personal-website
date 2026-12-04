@@ -36,14 +36,21 @@ export interface ProjectStatus extends Project {
 
 const TIMEOUT_MS = 8000;
 
-async function check(project: Project): Promise<ProjectStatus> {
+// Hosts served by this same Worker. Cloudflare doesn't let a Worker fetch its own custom
+// domain (loop protection), so these are checked against the Worker's own assets instead.
+const SELF_HOSTS = new Set(["quique.info", "www.quique.info"]);
+
+async function check(project: Project, assets: Fetcher): Promise<ProjectStatus> {
   const started = Date.now();
   try {
-    const res = await fetch(project.url, {
+    const request = new Request(project.url, {
       redirect: "manual",
       signal: AbortSignal.timeout(TIMEOUT_MS),
       headers: { "User-Agent": "quique.info-status/1.0" },
     });
+    const res = SELF_HOSTS.has(new URL(project.url).hostname)
+      ? await assets.fetch(request)
+      : await fetch(request);
     const ms = Date.now() - started;
     await res.body?.cancel();
 
@@ -67,7 +74,7 @@ async function check(project: Project): Promise<ProjectStatus> {
   }
 }
 
-export async function statusResponse(): Promise<Response> {
-  const results = await Promise.all(PROJECTS.map(check));
+export async function statusResponse(assets: Fetcher): Promise<Response> {
+  const results = await Promise.all(PROJECTS.map((p) => check(p, assets)));
   return Response.json({ checkedAt: new Date().toISOString(), results });
 }
