@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{{ title }}</title>
     <meta name="description" content="{{ description }}" />
+    {{ if unlisted }}<meta name="robots" content="noindex, nofollow" />{{ /if }}
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='5' y='2' width='6' height='12' fill='%23d9481c'/></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,7 +14,7 @@
   </head>
   <body>
     <main>
-      <header><span>QUIQUE(1)</span><span>quique.info</span></header>
+      <header><span>QUIQUE(1)</span><span>{{ host || "quique.info" }}</span></header>
       <article>
         {{ content }}
       </article>

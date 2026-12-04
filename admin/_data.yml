@@ -1,0 +1,5 @@
+# Pages in admin/ are served only on admin.quique.info (see worker/index.ts),
+# behind Cloudflare Access. Keep them out of the sitemap and search engines.
+layout: layout.vto
+unlisted: true
+host: admin.quique.info
