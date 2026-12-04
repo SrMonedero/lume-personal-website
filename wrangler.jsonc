@@ -18,9 +18,9 @@
     { "pattern": "admin.quique.info", "custom_domain": true }
   ],
   "vars": {
-    // Fill in after creating the Access application for admin.quique.info.
-    // Until both are set, admin.quique.info answers 403 to everyone.
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": ""
+    // Cloudflare Access application "quique.info admin" (Zero Trust → Access → Applications).
+    // If either is empty, admin.quique.info answers 403 to everyone.
+    "ACCESS_TEAM_DOMAIN": "srmonedero.cloudflareaccess.com",
+    "ACCESS_AUD": "90817c8643cb585638bcec5b985b0c19dc7722b20868c3d69c33a34ad1760a47"
   }
 }
