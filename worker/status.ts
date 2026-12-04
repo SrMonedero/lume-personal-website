@@ -8,6 +8,7 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   { name: "quique.info", url: "https://quique.info/" },
+  { name: "The Left Bit", url: "https://www.theleftbit.com/" },
   { name: "BOE Fácil", url: "https://boefacil.com/" },
   { name: "LaGuiaDeMI", url: "https://laguiademi.com/" },
   { name: "krdb", url: "https://krdb.app/" },
