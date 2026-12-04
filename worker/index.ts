@@ -5,6 +5,8 @@
 //   valid Cloudflare Access token. Access does the login (in the Zero Trust panel); this check
 //   is a second lock so the private pages never leak if the Access app is missing or misconfigured.
 
+import { statusResponse } from "./status.ts";
+
 interface Env {
   ASSETS: Fetcher;
   /** e.g. "quique.cloudflareaccess.com" (Zero Trust → Settings → Team domain). */
@@ -30,6 +32,10 @@ export default {
     const identity = await verifyAccess(request, env);
     if (!identity) {
       return new Response("Forbidden", { status: 403, headers: privateHeaders() });
+    }
+
+    if (url.pathname === "/api/status") {
+      return withPrivateHeaders(await statusResponse());
     }
 
     // Map admin.quique.info/<path> → _site/admin/<path>.

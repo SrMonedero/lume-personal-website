@@ -1,0 +1,75 @@
+---
+title: Admin · quique.info
+description: Private area.
+---
+<h1>Admin</h1>
+<p>Private area of quique.info.</p>
+
+<h2>Projects <button id="refresh" class="refresh" type="button">↻</button></h2>
+<ul id="status" class="status">
+  <li class="muted">Checking…</li>
+</ul>
+<p id="checked" class="muted small"></p>
+
+<p class="logout"><a href="/cdn-cgi/access/logout">Log out</a></p>
+
+<style>
+  .status li { display: flex; gap: 12px; align-items: baseline; }
+  .status .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; align-self: center; background: var(--mute); }
+  .status .up .dot { background: #3f9b5a; }
+  .status .access .dot { background: #3f9b5a; box-shadow: inset 0 0 0 2px var(--bg); outline: 1px solid #3f9b5a; }
+  .status .error .dot { background: #d9a21c; }
+  .status .down .dot { background: var(--accent); }
+  .status .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .status .meta, .muted { color: var(--mute); }
+  .small { font-size: 12px; margin-top: 8px; }
+  .refresh { font: inherit; color: var(--mute); background: none; border: 0; padding: 0 4px; cursor: pointer; }
+  .refresh:hover { color: var(--ink); }
+  .logout { margin-top: 36px; }
+</style>
+
+<script>
+  const LABELS = { up: "up", access: "up · Access", error: "error", down: "down" };
+  const list = document.getElementById("status");
+  const checked = document.getElementById("checked");
+
+  function row(r) {
+    const li = document.createElement("li");
+    li.className = r.state;
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    const name = document.createElement("span");
+    name.className = "name";
+    const a = document.createElement("a");
+    a.href = r.url;
+    a.textContent = r.name;
+    name.append(a);
+    const meta = document.createElement("span");
+    meta.className = "meta";
+    const bits = [LABELS[r.state] ?? r.state];
+    if (r.code) bits.push(r.code);
+    if (r.detail) bits.push(r.detail);
+    if (r.ms != null) bits.push(r.ms + " ms");
+    meta.textContent = bits.join(" · ");
+    li.append(dot, name, meta);
+    return li;
+  }
+
+  async function load() {
+    checked.textContent = "Checking…";
+    try {
+      const res = await fetch("/api/status", { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      list.replaceChildren(...data.results.map(row));
+      const down = data.results.filter((r) => r.state === "down" || r.state === "error").length;
+      checked.textContent = (down ? down + " with problems · " : "All up · ") +
+        "checked " + new Date(data.checkedAt).toLocaleTimeString();
+    } catch (err) {
+      checked.textContent = "Could not check: " + err.message;
+    }
+  }
+
+  document.getElementById("refresh").addEventListener("click", load);
+  load();
+</script>
