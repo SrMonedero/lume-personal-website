@@ -2,16 +2,18 @@
 title: Admin · quique.info
 description: Private area.
 ---
+{{ include "admin-nav.vto" }}
 <h1>Admin</h1>
 <p>Private area of quique.info.</p>
+
+<h2>Follow-ups</h2>
+<div id="followups"><p class="muted">Loading…</p></div>
 
 <h2>Projects <button id="refresh" class="refresh" type="button">↻</button></h2>
 <ul id="status" class="status">
   <li class="muted">Checking…</li>
 </ul>
 <p id="checked" class="muted small"></p>
-
-<p class="logout"><a href="/cdn-cgi/access/logout">Log out</a></p>
 
 <style>
   .status li { display: flex; gap: 12px; align-items: baseline; }
@@ -25,8 +27,12 @@ description: Private area.
   .small { font-size: 12px; margin-top: 8px; }
   .refresh { font: inherit; color: var(--mute); background: none; border: 0; padding: 0 4px; cursor: pointer; }
   .refresh:hover { color: var(--ink); }
-  .logout { margin-top: 36px; }
 </style>
+
+<script type="module">
+  import { initHome } from "/crm.js";
+  initHome();
+</script>
 
 <script>
   const LABELS = { up: "up", access: "up · Access", error: "error", down: "down" };

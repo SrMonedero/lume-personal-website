@@ -5,10 +5,13 @@
 //   valid Cloudflare Access token. Access does the login (in the Zero Trust panel); this check
 //   is a second lock so the private pages never leak if the Access app is missing or misconfigured.
 
+import { crmResponse } from "./crm.ts";
 import { statusResponse } from "./status.ts";
 
 interface Env {
   ASSETS: Fetcher;
+  /** D1 database `quique-crm` (schema in migrations/). */
+  DB: D1Database;
   /** e.g. "quique.cloudflareaccess.com" (Zero Trust → Settings → Team domain). */
   ACCESS_TEAM_DOMAIN: string;
   /** The Access application's "Application Audience (AUD) Tag". */
@@ -36,6 +39,10 @@ export default {
 
     if (url.pathname === "/api/status") {
       return withPrivateHeaders(await statusResponse(env.ASSETS));
+    }
+
+    if (url.pathname.startsWith("/api/crm/")) {
+      return withPrivateHeaders(await crmResponse(request, env, url.pathname.slice("/api/crm".length)));
     }
 
     // Map admin.quique.info/<path> → _site/admin/<path>.

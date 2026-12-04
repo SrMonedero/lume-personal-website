@@ -1,0 +1,7 @@
+<nav class="admin-nav">
+  <a href="/" {{ if url == "/admin/" }}aria-current="page"{{ /if }}>Home</a>
+  <a href="/contacts/" {{ if url.startsWith("/admin/contact") }}aria-current="page"{{ /if }}>Contacts</a>
+  <a href="/projects/" {{ if url.startsWith("/admin/project") }}aria-current="page"{{ /if }}>Projects</a>
+  <a href="/cdn-cgi/access/logout" class="grow-left">Log out</a>
+</nav>
+<p id="flash" class="flash" role="alert" hidden></p>

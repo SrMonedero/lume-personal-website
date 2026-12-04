@@ -1,0 +1,27 @@
+---
+title: Contacts · Admin
+description: Contacts.
+---
+{{ include "admin-nav.vto" }}
+<h1>Contacts</h1>
+
+<input id="search" type="search" placeholder="Search name, company, email, tag…" aria-label="Search" />
+<ul id="list" class="list"><li class="muted">Loading…</li></ul>
+
+<details class="new">
+  <summary>New contact</summary>
+  <form id="new" class="stack-form">
+    <label class="field"><span>Name</span><input name="name" required /></label>
+    <label class="field"><span>Company</span><input name="company" /></label>
+    <label class="field"><span>Role</span><input name="role" /></label>
+    <label class="field"><span>Email</span><input name="email" type="email" /></label>
+    <label class="field"><span>Phone</span><input name="phone" type="tel" /></label>
+    <label class="field"><span>Tags</span><input name="tags" placeholder="client, friend, …" /></label>
+    <div><button type="submit">Create</button></div>
+  </form>
+</details>
+
+<script type="module">
+  import { initContacts } from "/crm.js";
+  initContacts();
+</script>

@@ -69,7 +69,7 @@ async function check(project: Project, assets: Fetcher): Promise<ProjectStatus> 
       state: "down",
       code: null,
       ms: timedOut ? TIMEOUT_MS : null,
-      detail: timedOut ? "timeout" : String((err as Error)?.message ?? err),
+      detail: timedOut ? "timeout" : String((err as Error)?.message ?? err).slice(0, 40),
     };
   }
 }

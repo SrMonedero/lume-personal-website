@@ -3,3 +3,4 @@
 layout: layout.vto
 unlisted: true
 host: admin.quique.info
+extra_css: /crm.css

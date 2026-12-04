@@ -1,0 +1,32 @@
+---
+title: Projects · Admin
+description: Projects.
+---
+{{ include "admin-nav.vto" }}
+<h1>Projects</h1>
+
+<input id="search" type="search" placeholder="Search name or client…" aria-label="Search" />
+<ul id="list" class="list"><li class="muted">Loading…</li></ul>
+
+<details class="new">
+  <summary>New project</summary>
+  <form id="new" class="stack-form">
+    <label class="field"><span>Name</span><input name="name" required /></label>
+    <label class="field"><span>Status</span>
+      <select name="status">
+        <option value="active">Active</option>
+        <option value="idea">Idea</option>
+        <option value="paused">Paused</option>
+        <option value="done">Done</option>
+      </select>
+    </label>
+    <label class="field"><span>Client</span><input name="client" /></label>
+    <label class="field"><span>Web</span><input name="url" type="url" /></label>
+    <div><button type="submit">Create</button></div>
+  </form>
+</details>
+
+<script type="module">
+  import { initProjects } from "/crm.js";
+  initProjects();
+</script>

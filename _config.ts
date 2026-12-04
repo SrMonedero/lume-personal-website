@@ -10,6 +10,8 @@ const site = lume({
 site.ignore('worker')
 
 site.add('/styles.css')
+site.add('admin/crm.js')
+site.add('admin/crm.css')
 // design/index.html is loaded as a page (not a copied asset) so it lands in the sitemap;
 // the rest of design/ is copied as-is so the .md files keep their raw URLs.
 site.loadPages([".html"])
