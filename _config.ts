@@ -6,6 +6,9 @@ const site = lume({
   location: new URL("https://quique.info"),
 });
 
+// worker/ is the Cloudflare Worker's code (wrangler.jsonc), not site content.
+site.ignore('worker')
+
 site.add('/styles.css')
 // design/index.html is loaded as a page (not a copied asset) so it lands in the sitemap;
 // the rest of design/ is copied as-is so the .md files keep their raw URLs.
