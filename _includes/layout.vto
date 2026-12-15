@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="ascii">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,13 +11,45 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
+    <script>
+      if (localStorage.getItem("ascii-mode") === "off") {
+        delete document.documentElement.dataset.mode;
+      }
+    </script>
   </head>
   <body>
     <main>
-      <header><span>QUIQUE(1)</span><span>{{ host || "quique.info" }}</span></header>
+      <header>
+        <span>QUIQUE(1)</span>
+        <div class="header-actions">
+          <button type="button" id="ascii-toggle" class="ascii-toggle" aria-pressed="true">[ASCII: ON]</button>
+          <span>{{ host || "quique.info" }}</span>
+        </div>
+      </header>
       <article>
         {{ content }}
       </article>
     </main>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const btn = document.getElementById("ascii-toggle");
+        const setMode = (on) => {
+          if (on) {
+            root.dataset.mode = "ascii";
+          } else {
+            delete root.dataset.mode;
+          }
+          localStorage.setItem("ascii-mode", on ? "on" : "off");
+          btn.setAttribute("aria-pressed", String(on));
+          btn.textContent = on ? "[ASCII: ON]" : "[ASCII: OFF]";
+        };
+        setMode(root.dataset.mode === "ascii");
+        btn.addEventListener("click", () => setMode(root.dataset.mode !== "ascii"));
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && root.dataset.mode === "ascii") setMode(false);
+        });
+      })();
+    </script>
   </body>
 </html>
