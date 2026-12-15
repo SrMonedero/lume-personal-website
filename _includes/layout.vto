@@ -6,7 +6,7 @@
     <title>{{ title }}</title>
     <meta name="description" content="{{ description }}" />
     {{ if unlisted }}<meta name="robots" content="noindex, nofollow" />{{ /if }}
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='5' y='2' width='6' height='12' fill='%23d9481c'/></svg>" />
+    <link id="favicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230000aa'/><rect x='5' y='3' width='6' height='10' fill='%23ffffff'/></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -34,6 +34,9 @@
       (() => {
         const root = document.documentElement;
         const btn = document.getElementById("ascii-toggle");
+        const favicon = document.getElementById("favicon");
+        const asciiIcon = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230000aa'/><rect x='5' y='3' width='6' height='10' fill='%23ffffff'/></svg>";
+        const normalIcon = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='5' y='2' width='6' height='12' fill='%23d9481c'/></svg>";
         const setMode = (on) => {
           if (on) {
             root.dataset.mode = "ascii";
@@ -43,6 +46,7 @@
           localStorage.setItem("ascii-mode", on ? "on" : "off");
           btn.setAttribute("aria-pressed", String(on));
           btn.textContent = on ? "[ASCII: ON]" : "[ASCII: OFF]";
+          if (favicon) favicon.href = on ? asciiIcon : normalIcon;
         };
         setMode(root.dataset.mode === "ascii");
         btn.addEventListener("click", () => setMode(root.dataset.mode !== "ascii"));
